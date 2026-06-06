@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sai Mahitha</title>
+
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+body{ background:linear-gradient(135deg,#ffd6e7,#ffeef5); text-align:center; color:#ff4f8b; min-height:100vh; }
+.hero{ padding:60px 20px; }
+h1{ font-size:3rem; animation: glow 2s infinite alternate; }
+@keyframes glow{ from{transform:scale(1);} to{transform:scale(1.05);} }
+.countdown{ font-size:1.5rem; margin:25px; font-weight:bold; }
+
+/* Surprise Section Styles */
+#surprise-section { display: none; padding: 20px; }
+.gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:15px; padding:20px; }
+.photo{ height:250px; background:white; border-radius:20px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.hearts{ position:fixed; width:100%; height:100%; pointer-events:none; top:0; left:0; }
+.heart{ position:absolute; color:pink; font-size:25px; animation: float 6s linear infinite; }
+@keyframes float{ 0%{ transform:translateY(100vh); opacity:1; } 100%{ transform:translateY(-100px); opacity:0; } }
+</style>
+</head>
+
+<body>
+
+<!-- Initial State -->
+<div class="hero" id="main-content">
+    <h1>🎂 Waiting for your Birthday 🎂</h1>
+    <div class="countdown" id="countdown"></div>
+</div>
+
+<!-- Surprise State (Hidden until countdown ends) -->
+<div id="surprise-section">
+    <h1>🎉 Happy Birthday Sai Mahitha! 🎂💖</h1>
+    <p>Many moooore happy returns of the day MAHI😘</p>
+    <audio id="birthdaySong" loop>
+        <source src="https://files.mobcup.fm/files/mp3/44129/774026.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="gallery">
+        <div class="photo"><img src="https://i.ibb.co/rRnJGWHM/Screenshot-2025-10-21-23-14-13-043-com-google-android-apps-photos.jpg"></div>
+        <div class="photo"><img src="https://i.ibb.co/j9hsgn5r/IMG-20250803-WA0001.jpg"></div>
+        <div class="photo"><img src="https://i.ibb.co/60hBsKdL/IMG-20251129-WA0015.jpg"></div>
+        <div class="photo"><img src="https://i.ibb.co/8DV6b59j/IMG-20260115-152928.jpg"></div>
+        <div class="photo"><img src="https://i.ibb.co/rRnJGWHM/Screenshot-2025-10-21-23-14-13-043-com-google-android-apps-photos.jpg"></div>
+    </div>
+</div>
+
+<div class="hearts"></div>
+
+<script>
+const targetDate = new Date("June 8, 2026 00:00:00").getTime();
+
+const timer = setInterval(()=>{
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+        clearInterval(timer);
+        document.getElementById("main-content").style.display = "none";
+        document.getElementById("surprise-section").style.display = "block";
+        document.getElementById("birthdaySong").play();
+        setInterval(createHeart, 300);
+    } else {
+        const d = Math.floor(distance/(1000*60*60*24));
+        const h = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+        const m = Math.floor((distance%(1000*60*60))/(1000*60));
+        const s = Math.floor((distance%(1000*60))/1000);
+        document.getElementById("countdown").innerHTML = `⏳ ${d} Days ${h}h ${m}m ${s}s`;
+    }
+}, 1000);
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "%";
+    document.querySelector(".hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+// User interaction trigger
+document.body.addEventListener('click', () => {
+    document.getElementById("birthdaySong").play();
+}, { once: true });
+</script>
+
+</body>
+</html>
